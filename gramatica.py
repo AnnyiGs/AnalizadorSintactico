@@ -1,6 +1,5 @@
 class Parser:
     def __init__(self, input_string):
-        # Eliminar espacios y convertir a lista de tokens
         self.tokens = list(input_string.replace(" ", ""))
         self.pos = 0
         self.preanalisis = self.tokens[0] if self.tokens else None
@@ -45,7 +44,6 @@ class Parser:
             self.factor()
             self.term_prime()
         else:
-            # Producción ε (cadena vacía)
             pass
     
     def term(self):
